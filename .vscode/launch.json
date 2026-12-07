@@ -1,31 +1,13 @@
 {
-    // 工作区根目录是 ~/c_practice（不是 cpp_tutorial 子目录）
-    // 第一个配置是默认：F5 / 点 ▶ 跑当前打开的 .cpp
+    // 工作区根：~/c_practice
+    // 本工程根目录是“多文件 CMake 工程”（src/main.cpp + src/exhead.cpp + include/exhead.h），
+    // 默认配置先走 CMake 整体构建，再调试 build/main_wahaha。
+    // 第二个配置留给 cpp_tutorial 里的单文件案例。
     "version": "0.2.0",
     "configurations": [
+        
         {
-            "name": "调试当前 C++ 文件 (gdb)",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/.bin/${fileBasenameNoExtension}",
-            "args": [],
-            "stopAtEntry": false,
-            "cwd": "${fileDirname}",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "gdb",
-            "miDebuggerPath": "/usr/bin/gdb",
-            "setupCommands": [
-                {
-                    "description": "为 gdb 启用整齐打印",
-                    "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
-                }
-            ],
-            "preLaunchTask": "cpp: 编译当前文件(调试版)"
-        },
-        {
-            "name": "旧工程：build/main_wahaha（CMake）",
+            "name": "调试 CMake 工程 main_wahaha",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/main_wahaha",
@@ -44,6 +26,27 @@
                 }
             ],
             "preLaunchTask": "CMake: 编译"
+        },
+        {
+            "name": "调试当前单文件 (gdb, 仅 cpp_tutorial 单文件案例)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/.bin/${fileBasenameNoExtension}",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${fileDirname}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cpp: 编译当前文件(调试版)"
         }
     ]
 }

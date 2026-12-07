@@ -8,16 +8,17 @@
 - 专家级程序员：架构上的判断，业务上的判断
 
 ## c/c++和python的不同
+
 - python: 解释型语言. 逐步翻译成c -> 机器码 ->再执行
 
 ```test
-
 print("hello")
 print(') 语法错误。这一行会导致崩溃
 
 ```
+
 - c/c++：编译型语言.  一次性将代码编译成机器码 ->再执行. 运行速度要快很多
--        要求整个工程中的语法都是正确的
+- 要求整个工程中的语法都是正确的
 
 
 - gcc c专用编译程序 / g++ 是c++编译程序。工具，两种语言都可以编译
@@ -25,15 +26,17 @@ print(') 语法错误。这一行会导致崩溃
 - gdb linux专用调试工具: 编译成功后才能调试。
 
 - cmake是一门编译指令语言。说明如何进行编译整个工程的代码。背后会调gcc/g++
-   编译环境的设置。编译过程的控制。
+  编译环境的设置。编译过程的控制。
 
 ## 在终端中进行手动编译(下载第三方包的时候)
+
 ```
-mkdir build      # 创建build文件夹，用来存放编译产生的中间文件，不和源码混在一起
-cd build         # 进入build目录
-cmake ..         # cmake读取上一级目录(..)里的CMakeLists.txt，生成Makefile编译脚本
-make             # 根据Makefile，编译源码，生成可执行文件/库
-make install     # 你写漏了make，这条把编译好的库/头文件安装到系统目录（如/usr/local）
+mkdir build
+cd build
+cmake ..   
+make
+install 
+
 
 cmake .. 
 根据CMakeLists.txt中的指令，构建编译缓存
@@ -51,9 +54,11 @@ install
 ```
 
 ## AI 写c/c++的时候需要指定版本
+
  因为ai c的代码，有可能混淆多个版本的语法
 
 ## c/c++ 
+
  - 需要建CMakeLists.txt
  - 整个工程只能有一个main函数,也是惟一的一个入口
  - #include <iostream>  相当于python 中的import
@@ -81,5 +86,38 @@ install
    }
  ```
 
+ ## c/c++ 头文件和源码文件分离
 
- 
+ include 
+ 头文件 .h(windows/linux)/.hpp(ios开发)，定义函数
+ 源文件 .cpp(.c表示是c语言)，实现函数
+
+ include/exhead.h[中介/接口] -> 对应exhead.cpp 的实现[生产者]
+
+ main就可以调用add()[消费者]
+
+------------------------------------------
+
+include/exhead.h[中介/接口] -> 对应exhead.cpp 的实现[生产者]
+include/ex_v2.h( v2_func() ) -> ex_v2.cpp(可以去调用add()函数)
+
+main就可以调用add()/v2_func [消费者]
+
+
+------------------------------------------
+
+应该尽量避免循环调用(.h之间对应的.cpp进行了循环调用)-》要建一个公共的接口(给AI定这个规则)
+CMakeLists.txt应该避免加build目录带入编译目录中(给AI定这个规则)
+
+include/exhead.h[中介/接口] -> 对应exhead.cpp 的实现[供应商 调v2_func()]
+include/ex_v2.h( v2_func() ) -> ex_v2.cpp(可以去调用add()函数)
+ |
+main就可以调用add()/v2_func [消费者]
+
+```
+father_pro
+  project当前目录
+
+代码应该永远处于当前目录[所有工具的默认配置，当前目录都是从father这个层级读取的]
+
+```

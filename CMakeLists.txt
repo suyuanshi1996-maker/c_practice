@@ -1,25 +1,24 @@
-# 指定构建本项目所需的最低 CMake 版本（低于该版本会直接报错）
+# 指定 CMake 最低版本要求为 3.16
 cmake_minimum_required(VERSION 3.16)
 
-# project = MyProject
-# 声明工程名称和启用的语言（CXX = C++），工程名会作为默认的构建目标前缀
+# 定义项目名称 wahaha，且仅使用 C++ 语言
 project(wahaha LANGUAGES CXX)
 
-# CMAKE_CXX_STANDARD = 17
-# 使用c++版本是17  很多嵌入式的版本是11
-# ai c++的语法有可能是混着多个版本的
-# 这里把标准定在 C++11：很多嵌入式编译器只支持到 11，写代码时要注意别用更新的语法
-
-# 要求编译器启用 C++11 标准（保持 ON 表示"至少 11，不支持则直接报错"）
-set(CMAKE_CXX_STANDARD 11) 
+# 设置 C++ 编译标准为 C++11
+set(CMAKE_CXX_STANDARD 11)
+# 强制要求编译器必须支持 C++11，无法满足时报错
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 把hello.cpp编译成一个可执行文件，名称叫main
-# 整个工程的cpp文件 
-# 自动收集当前目录下所有 *.cpp 源文件（注意：不会进入子目录）
-file(GLOB SOURCES "*.cpp")
-# 用收集到的源文件生成可执行目标，产物名称叫 main_wahaha
+# 只收集根目录和 src 目录的 .cpp，避免递归进 build/
+file(GLOB ROOT_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp")
+file(GLOB SRC_SOURCES  CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+# 将根目录与 src 目录的源文件合并为一个源文件列表
+set(SOURCES ${ROOT_SOURCES} ${SRC_SOURCES})
+
+# 根据收集到的源文件生成可执行文件 main_wahaha
 add_executable(main_wahaha ${SOURCES})
 
-# add_executable(main_wahaha hello.cpp hello2.cpp)
-# 手动逐个列出源文件的方式；好处是新增/删除文件时 CMake 能自动感知变化
+# 为目标 main_wahaha 添加私有头文件搜索目录 include
+target_include_directories(main_wahaha PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)

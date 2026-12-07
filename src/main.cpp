@@ -1,0 +1,8 @@
+#include "exhead.h"
+
+// main 是消费者：看到 .h 的声明就可以调用 add()
+int main(){
+    std::cout<<add(2, 3)<<"\n";
+    day1_ex1();
+    return 0;
+}

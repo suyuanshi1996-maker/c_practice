@@ -22,7 +22,7 @@ OUT=".bin"
 mkdir -p "$OUT"
 
 # 多文件工程单独用 CMake 编译，这里跳过
-SKIP_DIRS="17_engineering/02_multifile 19_projects/01_student_manager 19_projects/02_matrix"
+SKIP_DIRS="17_engineering/00_header_source_split 17_engineering/02_multifile 19_projects/01_student_manager 19_projects/02_matrix"
 
 pass=0; fail=0; failed_list=""; BUILT=""
 
@@ -96,7 +96,7 @@ fi
 # ---------- 多文件工程：CMake ----------
 echo
 echo "================ 多文件工程（CMake）================"
-CMAKE_PROJECTS="17_engineering/02_multifile 19_projects/02_matrix"
+CMAKE_PROJECTS="17_engineering/00_header_source_split 17_engineering/02_multifile 19_projects/02_matrix"
 for proj in $CMAKE_PROJECTS; do
   [ -n "$FILTER" ] && case "$proj" in *"$FILTER"*) ;; *) continue ;; esac
   echo "--- $proj"
