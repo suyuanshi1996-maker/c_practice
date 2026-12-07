@@ -57,3 +57,18 @@ void day1_ex1(){
     // 前置+1。先+1,再执行此行
     std::cout<<"++num11 = "<<++num11<<"\n"; // 12
 }
+
+void day1_ex2(){
+    int arr1[] = {1, 2, 3, 4, 5}; // 常用
+    double arr2[5] = {12.8, 22.0, 23.6, 24.4, 25.3};
+    char hi[] = "hello";
+    for (int i=0; i<sizeof(arr1)/sizeof(int); i++){
+        arr1[i] = arr1[i] * 100;
+        std::cout<<arr1[i]<<"\n";
+    }
+    std::cout<<arr1<<"\n"; //数组不能直接输出。只能通过索引访问。i=0开始。i<20/4。每次+1
+    for(int i=sizeof(hi)/sizeof(char)-1; i>=0; i--){
+        std::cout<<hi[i]<<"\n";
+    }
+
+}

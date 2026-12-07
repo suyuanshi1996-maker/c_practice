@@ -4,5 +4,6 @@
 int main(){
     std::cout<<add(2, 3)<<"\n";
     day1_ex1();
+    day1_ex2();
     return 0;
 }

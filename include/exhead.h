@@ -8,4 +8,5 @@
 // 声明 = 中介/接口；真正实现写在对应的 .cpp 里
 int add(int a, int b);
 void day1_ex1();
+void day1_ex2();
 #endif // EXHEAD_H
