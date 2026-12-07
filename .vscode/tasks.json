@@ -1,0 +1,60 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "cpp: 编译当前文件(调试版)",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++20",
+                "-g",
+                "-O0",
+                "-Wall",
+                "-Wextra",
+                "-pthread",
+                "${file}",
+                "-o",
+                "${workspaceFolder}/.bin/${fileBasenameNoExtension}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "silent",
+                "clear": true
+            }
+        },
+        {
+            "label": "cpp: 批量编译教程(cpp_tutorial)",
+            "type": "shell",
+            "command": "bash",
+            "args": ["cpp_tutorial/build_all.sh"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: 配置并编译 build/",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["-S", "${workspaceFolder}", "-B", "${workspaceFolder}/build"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: 编译",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "${workspaceFolder}/build"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": "CMake: 配置并编译 build/",
+            "problemMatcher": []
+        }
+    ]
+}

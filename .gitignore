@@ -1,0 +1,22 @@
+# 构建产物（CMake / 编译输出）
+build/
+.bin/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+*.o
+*.obj
+*.a
+*.so
+*.out
+*.exe
+
+# 编辑器备份
+.vscode/bak-*/
+*.bak
+*~
+
+# 系统
+.DS_Store

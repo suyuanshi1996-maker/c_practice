@@ -1,0 +1,28 @@
+{
+    // 按 F5 调试"当前打开的 .cpp"：先编译，再起 gdb
+    // 需要安装扩展：C/C++ (ms-vscode.cpptools)
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "调试当前 C++ 文件 (gdb)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/.bin/${fileBasenameNoExtension}",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${fileDirname}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cpp: 编译当前文件(调试版)"
+        }
+    ]
+}
