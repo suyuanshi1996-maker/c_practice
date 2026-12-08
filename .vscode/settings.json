@@ -1,0 +1,18 @@
+{
+    "editor.quickSuggestions": {
+        "other": "on",
+        "comments": "off",
+        "strings": "on"
+    },
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.tabCompletion": "on",
+    "editor.snippetSuggestions": "inline",
+    "editor.acceptSuggestionOnEnter": "smart",
+    "editor.suggestSelection": "recentlyUsed",
+    "editor.wordBasedSuggestions": "on",
+    "editor.parameterHints.enabled": true,
+    "editor.hover.enabled": "on",
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.autocomplete": "default",
+    "C_Cpp.intelliSenseEngine": "default"
+}
