@@ -109,8 +109,7 @@ void day2_ex1(){
     std::cout<<PI;
     // 备注：PI 是头文件里 #define PI 3.14 的宏，编译时做纯文本替换（PI -> 3.14），宏没有类型。
     std::cout<<"\n";
-    std::cout<<NUMCOUNT
-    // 备注：注意！宏定义是 #define NUMCOUNT 9000;（自带了分号），所以这里的文本替换结果是 std::cout<<9000;，
+    std::cout<<NUMCOUNT // 备注：注意！宏定义是 #define NUMCOUNT 9000;（自带了分号），所以这里的文本替换结果是 std::cout<<9000;，
     //       恰好能编译，但这种"宏里带分号"的写法是很糟糕的风格，容易让人漏写分号。
     std::cout<<"\n";
     // 备注：cout 输出的内容不加 "\n" 会全部挤在同一行，无法换行。
@@ -119,10 +118,9 @@ void day2_ex1(){
     // 备注：全局变量 GLOABNUM 初值为 1000。
     std::cout<<"\n";
     
-    std::cout<<"++GLOABNUM:"<<++GLOABNUM;
+    std::cout<<"++GLOABNUM:"<<++GLOABNUM;std::cout<<"\n";
     // 备注：对全局变量做前置自增：先 +1 再输出，所以这里打印 1001。
 
-    std::cout<<"\n";
     std::cout<<"++STATICNUM:"<<++STATICNUM;std::cout<<"\n";
     // 备注：STATICNUM 来自头文件 static double STATICNUM = 10;，静态变量存在静态区，生命周期贯穿整个程序，
     //       且头文件经 #ifndef 防重复包含，整个程序只有一份；前置自增后输出 11。
@@ -161,3 +159,45 @@ void day2_ex2(){
     arrDouble.clear();std::cout<<"\n";
     // 备注：clear() 清空容器所有元素，size() 变回 0；但已申请的内存（capacity）不一定立即归还系统。
 }
+
+void day2_ex3(){
+    // 创建一个结构体对象
+    // int age
+    PersonStruct p1;
+    p1.height = 180;p1.name = "wahaha";p1.age = 33;p1.married = 0;
+    // 结构体的变量需要初始化
+
+    std::cout<<p1.name <<" 身高"<< p1.height <<"cm"<<
+    " 今年 :"<<p1.age <<" 婚否: "<<p1.married<<"\n";
+
+    std::cout<< " 2027 "<<"\n";
+    p1.age++;
+    p1.married += 1;
+
+    std::cout<<p1.name <<" 今年 :"<<p1.age <<" 婚否: "<<p1.married<<"\n";
+
+    StudentFromPerson stu;
+    stu.person = p1; // 传父结构体对象
+    stu.class_num = "三年级.四班";
+    stu.score = 80.0;
+
+    std::cout<<stu.person.name <<
+    " 的孩子在"<<stu.class_num<< "考了"<<stu.score<<"\n";
+// 结构体嵌套当成是关系网架，关系网里的对象可以互相访问。
+    PersonStructV2 old_boss;
+    old_boss.name = "陈工孟";
+    old_boss.age = 70.0;
+    old_boss.married = 0;
+    old_boss.speak("wahaha");
+
+    StudentFromPersonV2 empolyee;
+    empolyee.person = old_boss;
+    empolyee.person.speak("子结构对父结构体中的函数进行了继承");
+}
+
+
+
+
+
+
+
