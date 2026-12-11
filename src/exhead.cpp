@@ -197,7 +197,142 @@ void day2_ex3(){
 
 
 
+// 写法	大白话	
+// &a	a 住几号房？（取地址）	
+// p	纸条上写的门牌号是几（指针本身的值）	
+// *p	按纸条找过去，把东西拿出来/放进去（解引用）	
+void day3_ex1(){ 
+    double num_a = 30;
+    std::cout<<"获取num_a的内存地址:"<<&num_a<<"\n"; // &a 取地址
+    double* ptr_num_a = &num_a;
+    std::cout<<"获取double* ptr_num_a的内存地址:"<<ptr_num_a<<"\n";
+    // 定义一个double指针, 只能绑定地址，不能赋具体值
+    // 因为指针只存地址(门牌号)，不能存具体的值
+
+    num_a = 40; // 此时ptr_num_a地址存储的值为40
+    std::cout<<"获取num_a:"<<num_a <<",*ptr_num_a=" <<*ptr_num_a<<"\n"; // *p 按纸条找过去，把东西拿出来/放进去（解引用）
+    *ptr_num_a = 50;
+    std::cout<<"获取num_a:"<<num_a <<",*ptr_num_a=" <<*ptr_num_a<<"\n";std::cout<<"\n";
+
+}
+
+void day3_ex2(){ 
+    // 指针与数组之间的关系
+    // 数组可以当成是一个地址，也可以当成是一个指针
+    double arr1[] = {1,2,3,4,5,6,7};
+    std::cout<<arr1<<"\n"; //0x7fffffffd190 即是整个数组的首地址，也是第一个元素的地址
+    std::cout<<*arr1<<"\n"; // 输出1, 也可以用下标法访问
+    std::cout<<arr1+1<<"\n"; // 输出2所在的内存地址
+    std::cout<<*(arr1+1)<<"\n"; //输出2, 也可以用下标法访问
+    std::cout<<&arr1[1]<<"\n"; // 输出2所在的内存地址
+    std::cout<<arr1[1]<<"\n";  // 输出2
+
+    std::cout<<"--------------\n";std::cout<<"\n";
+    for(int i=0; i<sizeof(arr1)/sizeof(double); i++){
+        std::cout<<"地址 ="<<arr1+i <<" , 存储值 = "<<*(arr1+i)<<"\n";
+        // 下标法访问
+        arr1[i] = arr1[i] * 100;
+        std::cout<<"下标法：地址 ="<<arr1+i <<" , 存储值 = "<<*(arr1+i)<<"\n";
+        *(arr1+i) = *(arr1+i) * 0.1;
+        std::cout<<"指针法：地址 ="<<arr1+i <<" , 存储值 = "<<*(arr1+i)<<"\n";
+    }
+    std::cout<<"\n";
+}
 
 
+void day3_ex3(){ 
+    // 指针与结构体
+    PersonStruct p1;
+    p1.height = 180;p1.name = "wahaha";p1.age = 33;p1.married = 0; // 结构体的变量需要初始化
+    std::cout<<p1.name <<" 身高"<< p1.height <<"cm"<<" 今年 :"<<p1.age <<" 婚否: "<<p1.married<<"\n";
+
+    PersonStruct *ptr_p1 = &p1; // 指针可以指向任何类型的变量
+    std::cout<<"PersonStruct sizeof = "<<sizeof(p1)<<"\n";
+    std::cout<<"*ptr_p1 sizeof = "<<sizeof(*ptr_p1)<<"\n";
+    std::cout<<"ptr_p1 sizeof = "<<sizeof(ptr_p1)<<"\n"; //指针永远是8字节大小，因为指针只存地址(门牌号)，不能存具体的值
+    double *ptr_num = &p1.age;
+    std::cout<<"*ptr_num sizeof = "<<sizeof(*ptr_num)<<"\n";
+    std::cout<<"ptr_num sizeof = "<<sizeof(ptr_num)<<"\n";//指针永远是8字节大小，因为指针只存地址(门牌号)，不能存具体的值
 
 
+    // ->访问指针下的某个成员。
+    // 结构指针，类指针，函数指针
+    ptr_p1->age = 40;
+    std::cout<<ptr_p1->name <<" 今年 :"<<ptr_p1->age <<" 婚否: "<<ptr_p1->married<<"\n"; 
+}
+
+
+void day3_ex4(){
+    // 针对定长数组. numpy
+    // array[行][列]
+    double arryNum1[2][3] = {{1,2,3},{2,3,4}};
+    // 行可以不写。列一定要长。自动推断为2x4
+    double arryNum2[][4] = {{1,2,3,4},{5,6,7,8}};
+    // 1x4 {{1,2,4,0}}
+    // 当不够的时候自动补0
+    double arryNum3[][4] = {1,2,4};
+
+    for(int row=0; row<sizeof(arryNum1)/sizeof(arryNum1[0]);row++){
+        for(int cols=0; cols<sizeof(arryNum1[0])/sizeof(double);cols++){
+            arryNum1[row][cols] = arryNum1[row][cols] * 10;
+        }
+    }
+
+    for(int row=0; row<sizeof(arryNum1)/sizeof(arryNum1[0]);row++){
+        for(int cols=0; cols<sizeof(arryNum1[0])/sizeof(double);cols++){
+            std::cout<<"arr["<<row<<"]["<<cols<<"] = "<<arryNum1[row][cols]<<" ";
+        }
+        std::cout<<"\n";
+    }
+
+}
+
+void day3_ex5(){
+    // 不定长的二维数组
+    // [[[]]]
+    std::vector<std::vector<double>> arr2d;
+
+    // 10行10列
+    for(int j=0;j<10;j++ ){
+        // 1行10列
+        std::vector<double> arr1d;
+        for(int i=0;i<10;i++){
+            arr1d.push_back(i);
+        }
+        arr2d.push_back(arr1d);
+    }
+
+    for(int row=0; row<arr2d.size(); row++){
+        for(int col=0; col<arr2d[row].size(); col++){
+            arr2d[row][col] = arr2d[row][col] * 10;
+            std::cout<<"arr["<<row<<"]["<<col<<"] = "<<arr2d[row][col]<<" ";
+        }
+        std::cout<<"\n";
+    }
+
+}
+
+void day3_ex6(){
+    double arryNum1[2][3] = {{1,2,3},{22,3,4}};
+    // 结果0：:0x7fffffffd190
+    // 结果1：0x7fffffffd190
+    // 结果2：1
+
+    // 整个数组的首地址
+    std::cout<<"结果0：:"<<arryNum1<<"\n";
+    // 第0行的首地址
+    std::cout<<"结果1："<<*arryNum1<<"\n";
+    std::cout<<"结果2："<<*(*arryNum1)<<"\n";
+
+    // 第1行的首地址
+    std::cout<<"结果3："<<*(*(arryNum1+1))<<"\n";
+
+    for(int i=0; i<2; i++){
+        for(int j=0; j<3; j++){
+            // *(arryNum1+i) 控制行的首地址
+            // *(arryNum1+i) + j 对应行列的地址
+            std::cout<< *(*(arryNum1+i) + j)<< " ";
+        }
+        std::cout<<"\n";
+    }
+}

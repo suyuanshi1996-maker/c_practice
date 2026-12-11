@@ -12,6 +12,9 @@ void day1_ex2();
 void day2_ex1();
 void day2_ex2();
 void day2_ex3();
+void day3_ex1();
+void day3_ex2();
+void day3_ex3();
 
 
 #include <string> // c++提供的字符串库
@@ -31,9 +34,6 @@ extern double GLOABNUM;
 static double STATICNUM = 10;
 
 // 9000; 的别是NUMCOUNT
-
-
-
 
 
 // 一脉相承，继承和迭代
@@ -79,4 +79,61 @@ struct StudentFromPersonV2{
     std::string hhhh;
 };
 
-#endif // EXHEAD_H
+
+// 结构体：创建新的数据类型
+// 基本数据类型：int,float,double,char,bool,arrary(定长数组、不定长数组vector),std::string
+
+// 写法	大白话	// 指针类型，什么叫指针？将a内存地址共享给指针变量 （共享地址）
+// &a	a 住几号房？（取地址）	
+// p	纸条上写的门牌号是几（指针本身的值）	
+// *p	按纸条找过去，把东西拿出来/放进去（解引用）	“p 这张纸条上记的是 a 的地址”
+// int a = 10;   先去计算机内存中申请一个地址0x00000001,这个地址存储的值是10
+// a = 30        0x00000001 的内容为30  地址不变，但值发生了变化
+
+
+// int *ptr_num = &a; “p 这张纸条上记的是 a 的地址”。把0x00000001地址赋给了ptr_num这个变量
+// a        0x00000001
+// ptr_num  0x00000001
+// a = 40   0x00000001 内容赋40  所以 *ptr_num = 40
+// *ptr_num = 50  a = 50 ，因为a的地址是0x00000001，所以*ptr_num = 50，a = 50
+
+
+/* 0内存copy。性能高一些。 无论是何类型的指针，永远只占8个字节(64位系统) 4个字节(32位系统)
+0x7fffffffd190      1    // 数组的 首位就代表这个数组的第一个元素，也是数组的地址
+
+0x7fffffffd190+8    2     // 数组中第2个元素，每次增加8个字节，因为int类型占4个字节
+0x7fffffffd190+8*2  3     // 数组中第3个元素，每次增加8个字节，因为int类型占4个字节
+0x7fffffffd190+8*3  4
+....
+
+*/
+
+
+// 二维数组
+void day3_ex4();
+void day3_ex5();
+void day3_ex6();
+
+// 二维指针
+/*
+arry
+    1,2,3
+    2,3,4
+
+数组就是指针。
+二维数组的首地址，是行的地址
+1 -->
+2
+3
+--
+22
+3
+4
+
+*/
+
+
+
+
+
+#endif // 头文件保护结束：对应第 1 行的 #ifndef EXHEAD_H，防止本头文件被重复包含
