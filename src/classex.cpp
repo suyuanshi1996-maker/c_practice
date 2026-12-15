@@ -9,7 +9,7 @@
 void PersonClass::life(){
     std::cout<<name<<"的生活\n";
 
-    // 类中访问：即使是被修饰为 private/protected 的成员，
+    // 类中可以访问：即使是被修饰为 private/protected 的成员，
     // 在类的成员函数内部都可以正常访问（private 只是禁止外部/实例化访问）
     私有_子类和实例化都不可操作("私有的");
     受保护_子类可以继承实例化不能("受保护");
