@@ -4,10 +4,10 @@
 # 用法:
 #   bash build_all.sh                       # 编译+运行全部
 #   bash build_all.sh 07                    # 只跑第 07 章
-#   bash build_all.sh 07_class              # 同上，章节目录名也行
-#   bash build_all.sh 07_class/01_class_basics.cpp   # 只跑这一个文件
+#   bash build_all.sh 07_类与对象            # 同上，章节目录名也行
+#   bash build_all.sh 07_类与对象/01_类基础.cpp   # 只跑这一个文件
 #   bash build_all.sh 07 -r                 # 只编译不运行
-# 想跑单文件更推荐: ./run.sh 07_class/01_class_basics.cpp
+# 想跑单文件更推荐: ./run.sh 07_类与对象/01_类基础.cpp
 # ============================================================
 set -u
 cd "$(dirname "$0")" || exit 1
@@ -22,13 +22,13 @@ OUT=".bin"
 mkdir -p "$OUT"
 
 # 多文件工程单独用 CMake 编译，这里跳过
-SKIP_DIRS="17_engineering/00_header_source_split 17_engineering/02_multifile 19_projects/01_student_manager 19_projects/02_matrix"
+SKIP_DIRS="17_工程实践/00_头文件与源文件分离 17_工程实践/02_多文件工程 19_综合项目/01_学生管理系统 19_综合项目/02_矩阵运算库"
 
 pass=0; fail=0; failed_list=""; BUILT=""
 
 # ---- 筛选规则（很重要，避免"只想看 01 却跑了一大堆"）----
 # 1) 传的是 .cpp 文件路径         → 只编这一个
-# 2) 传的是章节目录名（01 / 01_basics / 07_class）→ 只编这一章
+# 2) 传的是章节目录名（01 / 01_基础语法 / 07_类与对象）→ 只编这一章
 # 3) 传的是任意关键字             → 路径包含它的都编（宽松模式）
 MODE="all"
 if [ -n "$FILTER" ]; then
@@ -52,7 +52,7 @@ while IFS= read -r f; do
   # ---- 按模式过滤 ----
   case "$MODE" in
     file)
-      # 允许写 ./01_basics/x.cpp 或 01_basics/x.cpp
+      # 允许写 ./01_基础语法/x.cpp 或 01_基础语法/x.cpp
       [ "$rel" = "${FILTER#./}" ] || continue
       ;;
     dir)
@@ -96,7 +96,7 @@ fi
 # ---------- 多文件工程：CMake ----------
 echo
 echo "================ 多文件工程（CMake）================"
-CMAKE_PROJECTS="17_engineering/00_header_source_split 17_engineering/02_multifile 19_projects/02_matrix"
+CMAKE_PROJECTS="17_工程实践/00_头文件与源文件分离 17_工程实践/02_多文件工程 19_综合项目/02_矩阵运算库"
 for proj in $CMAKE_PROJECTS; do
   [ -n "$FILTER" ] && case "$proj" in *"$FILTER"*) ;; *) continue ;; esac
   echo "--- $proj"
@@ -109,8 +109,8 @@ for proj in $CMAKE_PROJECTS; do
   fi
 done
 # 学生管理系统是交互式程序，不在这里自动跑，只编译
-if [ -z "$FILTER" ] || [[ "19_projects/01_student_manager" == *"$FILTER"* ]]; then
-  proj="19_projects/01_student_manager"
+if [ -z "$FILTER" ] || [[ "19_综合项目/01_学生管理系统" == *"$FILTER"* ]]; then
+  proj="19_综合项目/01_学生管理系统"
   echo "--- $proj（交互式，仅编译）"
   if cmake -S "$proj" -B "$proj/build" -DCMAKE_BUILD_TYPE=Debug > /dev/null 2>&1 \
      && cmake --build "$proj/build" -j > /tmp/cmake_build2.log 2>&1; then

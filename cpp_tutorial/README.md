@@ -26,12 +26,12 @@ bash build_all.sh 07
 bash build_all.sh 19 -r        # -r = 只编译不运行
 
 # 3. 单独手编一个文件
-cd 07_class && g++ -std=c++20 -g -Wall 01_class_basics.cpp -o /tmp/a && /tmp/a
+cd 07_类与对象 && g++ -std=c++20 -g -Wall 01_类基础.cpp -o /tmp/a && /tmp/a
 
 # 4. 用 CMake 编译多文件工程（17 / 19 章）
-cd 19_projects/01_student_manager && cmake -S . -B build && cmake --build build && ./build/student_manager
-cd 19_projects/02_matrix         && cmake -S . -B build && cmake --build build && ./build/matrix_demo
-cd 17_engineering/02_multifile   && cmake -S . -B build && cmake --build build && ./build/shape_demo
+cd 19_综合项目/01_学生管理系统 && cmake -S . -B build && cmake --build build && ./build/student_manager
+cd 19_综合项目/02_矩阵运算库     && cmake -S . -B build && cmake --build build && ./build/matrix_demo
+cd 17_工程实践/02_多文件工程     && cmake -S . -B build && cmake --build build && ./build/shape_demo
 ```
 
 ## VS Code 里怎么调试
@@ -50,20 +50,20 @@ cd 17_engineering/02_multifile   && cmake -S . -B build && cmake --build build &
 C++ 是编译型语言，不像 Python 直接 `python x.py` 就能跑：**先编译成可执行文件，再运行**。为了省事，这里给你包了一层：
 
 ```bash
-./run.sh 01_basics/01_hello.cpp      # 编译 + 运行，一条命令
-./run.sh 01_hello.cpp                # 只写文件名也行，自动找
-./run.sh 08_inherit/02_virtual.cpp -- 3 5    # -- 后面的参数传给程序
+./run.sh 01_基础语法/01_你好世界.cpp      # 编译 + 运行，一条命令
+./run.sh 01_你好世界.cpp                # 只写文件名也行，自动找
+./run.sh 08_继承与多态/02_虚函数与多态.cpp -- 3 5    # -- 后面的参数传给程序
 ```
 
 不想用脚本，就手写两条命令：
 
 ```bash
-g++ -std=c++20 -g -Wall 01_basics/01_hello.cpp -o /tmp/hello   # 编译
+g++ -std=c++20 -g -Wall 01_基础语法/01_你好世界.cpp -o /tmp/hello   # 编译
 /tmp/hello                                                      # 运行
 ```
 
 >`-o` 后面是可执行文件名，编译成功后产物就是这个文件；`.cpp` 是源文件不能直接执行。
->多文件工程（17 章的 multifile、19 章两个项目）必须一起编译，`run.sh` 会提示你该用 cmake。
+>多文件工程（17 章的多文件工程、19 章两个项目）必须一起编译，`run.sh` 会提示你该用 cmake。
 ## 目录地图
 
 | 章 | 主题 | 学完你能做什么 |

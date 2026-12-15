@@ -2,18 +2,18 @@
 # ============================================================
 # 单文件一键编译并运行（像 Python 那样一条命令搞定）
 # 用法:
-#   ./run.sh 01_basics/01_hello.cpp
-#   ./run.sh 08_inherit/02_virtual.cpp
-#   ./run.sh 01_hello.cpp          # 也可以只写文件名，自动在全目录里找
-#   ./run.sh 01_hello.cpp -- 1 2   # -- 后面的参数会传给程序
+#   ./run.sh 01_基础语法/01_你好世界.cpp
+#   ./run.sh 08_继承与多态/02_虚函数与多态.cpp
+#   ./run.sh 01_你好世界.cpp          # 也可以只写文件名，自动在全目录里找
+#   ./run.sh 01_你好世界.cpp -- 1 2   # -- 后面的参数会传给程序
 # ============================================================
 set -u
 cd "$(dirname "$0")" || exit 1
 
 if [ $# -lt 1 ]; then
   echo "用法: ./run.sh <源文件路径> [-- 程序参数...]"
-  echo "例如: ./run.sh 01_basics/01_hello.cpp"
-  echo "      ./run.sh 19_projects/02_matrix/main.cpp   # 多文件工程不能单编，见 README"
+  echo "例如: ./run.sh 01_基础语法/01_你好世界.cpp"
+  echo "      ./run.sh 19_综合项目/02_矩阵运算库/主程序.cpp   # 多文件工程不能单编，见 README"
   exit 1
 fi
 
@@ -32,7 +32,7 @@ fi
 
 # 多文件工程里只给了某个 .cpp，会链接失败，提前提醒
 case "$SRC" in
-  *17_engineering/02_multifile/*|*19_projects/01_student_manager/*|*19_projects/02_matrix/*)
+  *17_工程实践/02_多文件工程/*|*19_综合项目/01_学生管理系统/*|*19_综合项目/02_矩阵运算库/*)
     echo "⚠ $SRC 属于多文件工程，需要一起编译。请用："
     d=$(dirname "$SRC")
     while [ ! -f "$d/CMakeLists.txt" ] && [ "$d" != "." ]; do d=$(dirname "$d"); done
