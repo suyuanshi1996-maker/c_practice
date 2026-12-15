@@ -44,7 +44,7 @@ struct PersonStruct
 { 
     double height;
     double age;
-    bool married;
+    bool is_married;
     std::string name;
 };
 
@@ -66,7 +66,7 @@ struct PersonStructV2
 {
     double height;
     double age;
-    bool married;
+    bool is_married;
     std::string name;
     void speak(std::string something){
         std::cout<<" 做事情要有高度，而且还有深度\n";
@@ -131,6 +131,148 @@ arry
 4
 
 */
+
+/*
+
+
+指针就是地址。地址里面有可能还是一个指针。
+优点：灵活、高效、性能好
+缺点：指针的指向有可能随时发生变化
+
+对于指向绑定问题，建议使用指针常量 （常量指针和指针常量，谁在前就控制谁不变）
+int* const ptr_num = &绑定变量;
+指针 常量  英文字和含义按顺序对应的，指针在前，则指针绑定地址不能变。
+
+*/
+void day4_ex7();
+void day4_ex8();
+
+
+/*
+函数的定义：
+
+返回值的类型  函数的名称(类型 形参，类型 形参,...){
+
+    return 返回值[必须与返回值的类型相同]
+}
+
+void 表明函数返回值为null
+*/
+double get_money(double day, double how_much);
+
+// 结构体，即可以做为返回值的类型，也可以做为形参
+// 不支持python的多值返回。如果想多值返回，就只能用结构体。 std::命名空间
+PersonStruct create_person(double age, std::string name, double height);
+
+// c支持同名函数。专业词汇：重载函数，overload
+// 重载函数：函数名相同，形参不同
+// 重写函数：函数名相同，形参不同，但是返回值不同
+// python如果有同名函数，是后者自动替换前者
+
+// 条件：要么返回类型不同，要么形参类型或者数量不同
+
+PersonStruct create_person( PersonStruct p1);
+
+
+void create_person( PersonStruct p1,double money);
+
+
+// 默认参数，只能放在最后。只在.h的地方赋初值。在.cpp时，不能再次赋值
+double get_money(double day, double num, double dd = 100, double aa=10);
+
+// 占位形参：有类型，但是无形参名。
+void fun_占位形参(double a, int);
+
+// 指针类型为形参
+// 此时不能直接传值，需要传地址。指针做为形参，有可能指针就是返回值
+void loginIn(std::string* user, std::string* pwd, std::string *msg); // V1：三个参数都可改写（会改原件）
+
+// 用const来规避指针的值在子函数中被修改
+// V2：user/pwd 只读，msg 仍可写回结果。const 防的是"函数内再改"，不是"还原"已改过的值。
+void loginInV2(
+    const std::string* user, // 常量指针，不能修改指针指向的值
+    const std::string* pwd,  // 常量指针，不能修改指针指向的值
+    std::string *msg); // 指针，可以修改指针指向的值
+
+//推荐这种方法
+// V3：值传递 + const，函数内操作的是副本，改不到原件，最安全。
+void loginInV3(
+    const std::string user, // 常量限制，不能修改常量的值
+    const std::string pwd,  // 常量限制，不能修改常量的值
+    std::string *msg); // 指针，可以修改指针指向的值
+
+void get_loginIn();
+
+
+
+/*
+面试问题：指针与引用的区别?
+
+1. 指向可改？ 指针可改，引用不可改。
+2. 相同？ 引用本质是指针常量，指向地址不变。
+
+在使用方来说，与指针完全相同：
+引用没有加const时，该引用形参的内容有可能被改变
+引用也有可能存储函数的返回值
+*/
+
+void day4_ref_ex1();
+
+void loginInV4(
+    std::string& user, 
+    std::string& pwd, 
+    std::string* msg);
+
+// AI: c++尽量使用引用定义函数或者传参
+void loginInV5(
+    const std::string& user, 
+    const std::string& pwd, 
+    std::string& msg);
+
+void get_loginInV4();
+
+/*
+关于函数的返回值：
+1. 定义 返回类型 void/结构体/任意类型皆可
+2. 在形参中（指针/引用.可以是任意类型的)
+3. 如果不想在函数中被改变值，需要在形参这里加const关键字
+4. 如果是指针形参，传参时必须是地址（而且是同类型)
+5. 如果是引用形参，传参给变量名称即可
+*/
+
+/*
+什么时候在堆区（动态内存）：
+判断标准是「这块内存由谁分配、生命周期由谁管理」，
+而不是「读文件」「是指针」这类动作或类型本身。
+
+常见在堆区的内存：
+1. new / new[] 申请的对象，必须配对 delete / delete[] 释放
+   （指针变量本身可能在栈上，如 int* p 在栈上，p 指向的内存在堆上）
+2. malloc / calloc / realloc 申请的 C 风格内存，用 free 释放
+   - malloc 只分配原始内存、不调用构造函数；calloc 会清零
+   - realloc 可能搬移内存，旧指针会失效
+   - 不能与 new/delete 混用；free 后指针应置 nullptr
+3. 标准库容器（ vector/string/map 等）和智能指针内部的动态缓冲区
+   - 容器对象本身可能在栈上，但元素存储区通常在堆上，由容器自动管理
+4. 读文件/读模型时自己动态申请的缓冲区（new/malloc/vector/string）
+   - 若用栈上数组读文件，则仍在栈上；「读文件」本身不决定在堆区
+   - 模型文件通常较大，一般用动态内存加载，所以会用到堆
+
+常见误区：
+- 指针本身不一定在堆上：指针变量通常在栈上，它指向的内存可能在栈/堆/全局区/常量区；
+  只有 new/malloc 返回的指针才指向堆。
+- C 版 OpenCV 的 IplImage* / CvMat* 需手动 cvReleaseImage/cvReleaseMat
+  忘记释放会内存泄露；C++ 版 cv::Mat 靠引用计数自动释放，
+  没有 clear() 成员函数，手动释放用 release()（一般不需要）。
+- vector.clear() 不会泄露内存：它只析构元素、size 置 0，capacity 仍保留；
+  要释放底层缓冲区用 shrink_to_fit() 或 std::vector<T>().swap(v)。
+  但若 vector 存的是裸指针，clear() 不会 delete 指向的对象，才会导致泄露。
+- 现代 C++ 优先用智能指针（unique_ptr/shared_ptr）管理堆内存，避免忘记释放。
+*/
+
+void day4_newex1();
+
+
 
 
 

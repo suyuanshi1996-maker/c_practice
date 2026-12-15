@@ -164,17 +164,17 @@ void day2_ex3(){
     // 创建一个结构体对象
     // int age
     PersonStruct p1;
-    p1.height = 180;p1.name = "wahaha";p1.age = 33;p1.married = 0;
+    p1.height = 180;p1.name = "wahaha";p1.age = 33;p1.is_married = 0;
     // 结构体的变量需要初始化
 
     std::cout<<p1.name <<" 身高"<< p1.height <<"cm"<<
-    " 今年 :"<<p1.age <<" 婚否: "<<p1.married<<"\n";
+    " 今年 :"<<p1.age <<" 婚否: "<<p1.is_married<<"\n";
 
     std::cout<< " 2027 "<<"\n";
     p1.age++;
-    p1.married += 1;
+    p1.is_married += 1;
 
-    std::cout<<p1.name <<" 今年 :"<<p1.age <<" 婚否: "<<p1.married<<"\n";
+    std::cout<<p1.name <<" 今年 :"<<p1.age <<" 婚否: "<<p1.is_married<<"\n";
 
     StudentFromPerson stu;
     stu.person = p1; // 传父结构体对象
@@ -187,7 +187,7 @@ void day2_ex3(){
     PersonStructV2 old_boss;
     old_boss.name = "陈工孟";
     old_boss.age = 70.0;
-    old_boss.married = 0;
+    old_boss.is_married = 0;
     old_boss.speak("wahaha");
 
     StudentFromPersonV2 empolyee;
@@ -243,8 +243,8 @@ void day3_ex2(){
 void day3_ex3(){ 
     // 指针与结构体
     PersonStruct p1;
-    p1.height = 180;p1.name = "wahaha";p1.age = 33;p1.married = 0; // 结构体的变量需要初始化
-    std::cout<<p1.name <<" 身高"<< p1.height <<"cm"<<" 今年 :"<<p1.age <<" 婚否: "<<p1.married<<"\n";
+    p1.height = 180;p1.name = "wahaha";p1.age = 33;p1.is_married = 0; // 结构体的变量需要初始化
+    std::cout<<p1.name <<" 身高"<< p1.height <<"cm"<<" 今年 :"<<p1.age <<" 婚否: "<<p1.is_married<<"\n";
 
     PersonStruct *ptr_p1 = &p1; // 指针可以指向任何类型的变量
     std::cout<<"PersonStruct sizeof = "<<sizeof(p1)<<"\n";
@@ -258,7 +258,7 @@ void day3_ex3(){
     // ->访问指针下的某个成员。
     // 结构指针，类指针，函数指针
     ptr_p1->age = 40;
-    std::cout<<ptr_p1->name <<" 今年 :"<<ptr_p1->age <<" 婚否: "<<ptr_p1->married<<"\n"; 
+    std::cout<<ptr_p1->name <<" 今年 :"<<ptr_p1->age <<" 婚否: "<<ptr_p1->is_married<<"\n"; 
 }
 
 
@@ -336,3 +336,317 @@ void day3_ex6(){
         std::cout<<"\n";
     }
 }
+
+void day4_ex7(){
+
+    int a = 10, b = 20;
+    // ptr_num ->a的地址
+    int* ptr_num = &a;
+
+    *ptr_num = 100; // a, *ptr_num都变成了100
+    //赋值
+    *ptr_num = b; // a, *ptr_num, b = 20
+
+    // 指针的指向关系发生了变化.
+
+    ptr_num = &b; // ptr_num指向b
+
+    *ptr_num = 3333; // a = 20, b = 3333 , *ptr_num = 3333
+
+
+}
+// c的面试问题：常量指针，指针常量？
+void day4_ex8(){
+    int a = 10, b = 30;
+
+    // 常量指针, 只读指针，可以换地址，但不能通过*p1 = value
+    const int *p1 = &a;  // 实际锁定的就是值，因为 *p1 是常量
+//  常量   指针  英文字和含义按顺序对应的，常量在前，则赋值常量不能变。
+    // *p1 = 100;
+    p1 = &b;  // 换绑定地址
+    b = 300; // *p1 和b = 300, a = 10
+    std::cout<<"常量指针：b="<<b<<",*p1="<<*p1<<",a="<<a<<"\n";
+
+    // 指针常量
+    int num_a = 3000, num_b = 4000;
+    // 指针常量，不能换地址。可以赋值。避免了，指针指向的变动
+    int* const p2 = &num_a;  // 实际锁定的就是地址&num_a，因为 p2 是纯指针，没有*解析值
+//  指针 常量  英文字和含义按顺序对应的，指针在前，则指针绑定地址不能变。
+
+    // p2 = &num_b;
+    *p2 = 3000 * 10;
+    num_a++;
+
+    // 双绑定：常量绑定，只能通过p3进行访问
+    const int* const p3 = &num_b; // 既是常量指针，又是指针常量，既不能换地址，也不能通过 *p3 改值
+
+}
+
+double get_money(double day, double how_much){
+
+    return day * how_much;
+}
+
+// 用参数"造"一个结构体再返回（工厂函数）
+// 备注：函数名叫 create_person（创建一个人），三个参数分别是年龄/姓名/身高；
+//       C++ 里结构体可以做返回值，等于"进来三个零件，出去一个装好的成品"。
+//       注意函数名相同但参数列表不同，是同名重载（下面还有 create_person(PersonStruct) 版本）。
+struct PersonStruct create_person(
+    double age, std::string name, double height){
+
+        struct PersonStruct p1;  // 先声明一个空结构体（此时成员是垃圾值，必须逐个赋值）
+        p1.age = age;  // 把传入的年龄 age 填进结构体的 age 字段
+        p1.height = height;  // 把传入的身高 height 填进 height 字段
+        p1.name = name;  // 把传入的姓名 name 填进 name 字段
+        // 备注：结构体成员类型和传入参数类型要一致（age/height 是 double，name 是 string）。
+
+        return p1;  // 把填好数据的结构体返回给调用方
+
+}
+// 模拟结婚：传入一个"人"，把婚姻状态标记为已婚，再把这个"人"返回
+// 备注：这也是同名重载——和上面的 create_person(double, string, double) 函数名相同，
+//       但这里参数是一个 PersonStruct，编译器靠"参数类型"自动区分该调用哪个版本。
+//       注意 p1 是"按值传参"，函数拿到的是拷贝，改的只是副本；
+//       外面原来的变量不会变，想更新外部数据必须用返回值接收：p1 = create_person(p1);
+PersonStruct create_person( PersonStruct p1){
+
+    std::cout<< "p1 处理完后又返回结构体\n";
+    // 备注：只打印一句提示，证明函数执行过了，不影响最终结果。
+    if(p1.is_married == false){  // 如果还没结婚（false）
+        p1.is_married = true;  // 就把婚姻状态改成 true（已婚）
+    }
+    // 备注：加 if 判断是为了"幂等"，已经结过婚的人不会重复设置。
+    return p1;  // 把更新后的结构体返回给调用方
+
+}
+
+// 模拟结婚（带彩礼版）：给一个"人"结婚，同时打印婚后增加的财产
+// 备注：第三个重载版本——函数名还是 create_person，参数变成 (PersonStruct, double)。
+//       注意返回值是 void（什么都不返回），而且 p1 仍是"按值传入的副本"，
+//       所以函数内部把 p1.is_married 改成 true 是改在副本上，外面的变量不受影响！
+//       ⚠️ 这是初学者常踩的坑：想把结婚状态真的改掉，必须用返回值接，或改用引用/指针传参。
+void create_person( PersonStruct p1,double money){
+    if(p1.is_married == false){  // 如果还没结婚（false）
+        p1.is_married = true;  // 改成已婚（true）——但是只改了副本，外面不生效
+    }
+    // 备注：p1 按值传入，函数结束`副本`销毁，外部传入的变量仍是单身。
+    std::cout<<"结婚财产变得更多:"<<money<<"\n";
+    // 备注：纯输出演示，把传入的"彩礼" money 打印出来。
+}
+
+double get_money(
+    double day, 
+    double num, 
+    double dd, double aa){
+
+        return day * num * dd * aa;
+}
+
+// 占位形参演示：第二个参数只写类型 int，不给名字
+// 备注：C++ 允许"有类型无名"的形参（这里第二个参数就叫占位形参）。
+// 它的作用不是参与计算，而是让函数"多一个参数"来区分重载、或预留接口格式。
+// 调用时必须照样传一个 int 进来（如 fun_占位形参(1, 0)），但函数内部用不到它。
+void fun_占位形参(double a, int){
+    // fun_占位形参(1, 0);
+    // 备注：这一行是被注释掉的调用示例——传 double 1 和 int 0，函数体是空的，无任何输出。
+}
+
+// get_money(1,100);
+// 1 * 100
+
+// get_money(1,100,1);
+// 1 * 100 * 1
+
+// get_money(1,100,1,10);
+// 1 * 100 * 1 * 10
+
+
+// V1：用"非 const 指针"传入账号/密码
+// 备注：三个形参都是 string* 指针（存的是地址），函数内用 *user 解引用读写指针指向的那份数据。
+//       所以这里改 *user、*pwd 会直接改到调用方传入的变量（相当于把地址递进去改原件）。
+// 小结：msg 负责"写回结果"，user/pwd 会被追加 " wahaha"——灵活，但容易误改调用方的数据。
+void loginIn(std::string* user, std::string* pwd, std::string *msg){
+    // && 是逻辑与"并且"；*user 取值、*pwd 取值，两边都相等才为真。
+    // 注意：比较对象是 admin / 123456，而调用方真实账号是 qwen，所以本例必然走 else 分支。
+    if(*user == "admin" && *pwd == "123456"){
+        *msg = "登录成功\n";  // 通过 msg 指针，把结果"写回"调用方的字符串里
+    }else{
+        *msg = "登录失败\n";  // 通过 msg 指针，把结果"写回"调用方的字符串里
+    } 
+    // ⚠️ 注意！V1 的指针没有 const 修饰，函数可以改原件
+    *user = *user + " wahaha";  // 调用方的 user 被改成 "<原值> wahaha"
+    *pwd  = *pwd  + " wahaha";  // 调用方的 pwd  被改成 "<原值> wahaha"
+}
+
+// V2：用 const 指针限制"只读"
+// user、pwd 写成 const std::string*，表示"指针指向的内容不可修改"
+// 在函数里写 *user = xxx 编译会直接报错，这是对参数的"只读保护"。
+// ⚠️ const 防的是"函数内再改"，并不能还原调用方此前已经被改过的值（见 get_loginIn 第 2 次调用）。
+void loginInV2(
+    const std::string* user, // 只读指针，不能改原件
+    const std::string* pwd,  // 只读指针，不能改原件
+    std::string *msg){ // 只写指针，可以改原件
+
+    if(*user == "admin" && *pwd == "123456"){
+            *msg = "登录成功\n";  // 只写结果，不碰 user/pwd
+        }else{
+            *msg = "登录失败\n";
+        } 
+    }
+
+    
+// V3：值传递 + const，最安全
+// user、pwd 不再是指针，而是按值拷贝进来的 const std::string 副本。
+// 函数体直接用变量名 user / pwd（不用 * 解引用），因为拷贝怎么改都不影响外面的变量。
+// const 保证副本在函数内也只读；只剩 msg 一个指针用于回写结果。
+// 代价：每次调用会多一次字符串拷贝（参数较小时可忽略）。
+void loginInV3(
+    const std::string user, // 只读值，不能改原件
+    const std::string pwd,  // 只读值，不能改原件
+    std::string *msg){ // 只写指针，可以改原件
+
+    if(user == "admin" && pwd == "123456"){
+            *msg = "登录成功\n";
+        }else{
+            *msg = "登录失败\n";
+        } 
+    }
+
+// 调用实现：演示三个版本怎么被调用
+// 先看结论：真实账号是 "qwen"，而三个函数都拿它和 "admin" 比较，
+//           所以下面三次 successMsg 的输出全都是"登录失败"。
+//           本例重点不在"登录是否成功"，而在三种传参方式对"原件"的不同影响。
+void get_loginIn(){
+    std::string user = "qwen";  // 真实账号（不是 admin，登录必然失败）
+    std::string pwd = "123456";  // 真实密码
+    std::string successMsg = "";  // 结果字符串：初始为空，调用后由函数通过 msg 指针"写回"
+    // 备注：给 loginIn 系列传一个"结果字符串"的地址，函数把登录结果写进 successMsg。
+
+    // ── 第 1 次：V1，非 const 指针（会改原件）──
+    loginIn(&user, &pwd,&successMsg);  // 传地址 -> 调用 V1（非const指针，会篡改原件）
+    std::cout<<successMsg<<"\n";  // 第 1 次输出："登录失败"（V1 已通过 *msg 写回，不再是空串）
+    std::cout<<user<<"\n";  // 已被 V1 改成了"qwen wahaha"
+    std::cout<<pwd<<"\n"<< std::endl;  // 已被 V1 改成了"123456 wahaha"
+
+    // ── 第 2 次：V2，const 指针（只读，不篡改）──
+    // 此时传入的 user/pwd 是"被 V1 改过"的值：qwen wahaha / 123456 wahaha，
+    // 依旧不等于 admin / 123456 -> 结果还是"登录失败"。
+    // 关键：const 只保证 V2 不再继续改，无法把 V1 造成的修改"还原"。
+    loginInV2(&user,&pwd,&successMsg);  // 传地址 -> 调用 V2（const指针，只读不篡改）
+    std::cout<<successMsg<<"\n"<< std::endl;  // 第 2 次输出："登录失败"（successMsg 是"覆盖"，不是追加）
+
+    // ── 第 3 次：V3，值传递 + const（拷贝，最安全）──
+    // 按值拷贝得到同样的 qwen wahaha / 123456 wahaha 副本，比较依旧失败；
+    // 好处：副本在函数里怎么改都影响不到外面的 user/pwd。
+    loginInV3(user,pwd, &successMsg);  // 直接传值 -> 调用 V3（拷贝，更安全）
+    std::cout<<successMsg<<"\n"<< std::endl;  // 第 3 次输出："登录失败"
+    // 小提示：successMsg 自身已带 "\n"，cout 后面又接了 "\n"/endl，所以终端里每条结果后还会多出空行。
+}
+
+
+
+void day4_ref_ex1(){  // 定义引用示例函数
+    int num_a = 10, num_b = 20;  // 定义引用 ref_num 并绑定到 num_a（两者共用同一块内存）
+    int &ref_num = num_a;  // 引用不能直接赋值，只能引用同一个地址，达到内存共享的效果。num_a别名（外号）ref_num；
+    ref_num = 100;  // 2个变量在内存空间中是一样的：通过引用把值改为 100，num_a 也会变成 100
+    std::cout<<ref_num <<" " << num_a<<"\n";  // 输出 ref_num 和 num_a，都会是 100
+    num_a = 1000;  // 直接修改 num_a 为 1000
+    std::cout<<ref_num <<" " << num_a<<"\n";  // 输出 ref_num 和 num_a，都会是 1000（证明是同一块内存）
+
+    ref_num = num_b;  // 不是将 num_b 别名为 ref_num，而是将 num_b 赋值给 ref_num（即赋给 num_a，值为 20），引用不会改绑
+
+    std::cout<<ref_num <<" " << num_a<<"\n";  // 输出 ref_num 和 num_a，都会是 20
+    //ref_num = &num_a; //取num_a地址，赋给引用。错误用法
+
+}  // day4_ref_ex1 结束
+void loginInV4(  // 定义登录函数 V4：user/pwd 用引用，msg 用指针
+    std::string& user,  // 引用参数 user：可直接修改外部实参，投进来必须也是 std::string 变量
+    std::string& pwd,  // 引用参数 pwd：可直接修改外部实参，投进来必须也是 std::string 变量
+    std::string* msg){  // 指针参数 msg：用于回传登录结果，投进来必须是 std::string 变量的地址
+        if(user == "admin" && pwd == "123456"){  // 判断用户名和密码是否匹配
+            *msg = "登录成功\n";  // 解引用指针，写入“登录成功”
+        }else{  // 账号或密码不正确时
+            *msg = "登录失败\n";  // 解引用指针，写入“登录失败”
+        }  // if-else 结束
+        user = user +"wahaha";  // 修改 user 引用，外部实参同步改变
+        pwd = pwd +"wahaha";  // 修改 pwd 引用，外部实参同步改变
+    }  // loginInV4 结束
+
+void loginInV5(  // 定义登录函数 V5：user/pwd 用 const 引用，msg 用引用
+    const std::string& user,  // const 引用参数 user：只能读不能改，避免拷贝
+    const std::string& pwd,  // const 引用参数 pwd：只能读不能改，避免拷贝
+    std::string& msg){  // 引用参数 msg：可修改外部实参，用于回传结果
+        if(user == "admin" && pwd == "123456"){  // 判断用户名和密码是否匹配
+            msg = "登录成功\n";  // 直接把结果赋给 msg 引用，同步修改外部实参
+        }else{  // 账号或密码不正确时
+            msg = "登录失败\n";  // 直接把结果赋给 msg 引用
+        }  // if-else 结束
+        // user = user +"wahaha";  // 被注释：user 是 const 引用，不能修改
+        // pwd = pwd +"wahaha";  // 被注释：pwd 是 const 引用，不能修改
+
+    }  // loginInV5 结束
+
+void get_loginInV4(){  // 定义调用登录函数的示例函数
+    std::string user = "admin";  // 初始化用户名
+    std::string pwd = "123456";  // 初始化密码
+    std::string msg = "";  // 初始化空字符串，用于接收登录结果
+    loginInV4(user,pwd,&msg);  // 引用的传参可以直接传变量，但不能传一个具体的值；指针传参需要转地址。调用 V4：msg 取地址传指针，user/pwd 会被改成带 "wahaha"
+    std::cout<<user <<" "<< pwd<<"\n";  // 输出修改后的 user 和 pwd（都多了 "wahaha"）
+    std::cout<<msg<<"\n"; // 登录成功，输出 msg，此时为 "登录成功\n"
+
+    loginInV5(user,pwd,msg);  // 调用 V5：user/pwd 传值给 const 引用不会被改，msg 用引用直接传
+    std::cout<<user <<" "<< pwd<<"\n";  // 再次输出 user 和 pwd（保持不变）
+    std::cout<<msg<<"\n";  // 输出 msg，此时为 "登录失败\n"（密码已被 V4 改坏）
+
+}  // get_loginInV4 结束
+
+void day4_newex1(){  // 定义 new/delete 示例函数
+
+    int* p1 = new int(4);  // new 在堆区申请一块 int 内存并初始化为 4（*p1 == 4），把地址交给 p1 保管
+    double* p2 = new double(5.0);  // 同理：堆区申请 double 并初始化为 5.0（*p2 == 5.0），p2 拿着这块地址
+    // 备注：new/delete 必须成对出现。new 返回的地址是"唯一凭证"，想释放堆内存必须靠这个地址，弄丢就再也找不到。
+
+    p1 = nullptr;  // ⚠️ 错误示范：置空 = 把唯一凭证弄丢，这块堆内存从此没有任何人/代码能找到并 delete -> 内存泄漏
+    p2 = nullptr;  // ⚠️ 同上：p2 的堆地址也丢了，第二块内存泄漏
+    delete p1;  // delete 空指针是安全的（C++ 标准规定空指针 delete 是空操作），但这一行删的是"空气"，啥也没释放
+    delete p2;  // 同上：两块原始堆内存根本没被释放，程序不退出就一直占着，长期运行会越占越多
+    // 备注：✅ 正确顺序是"先 delete 后置空"，如：delete p1; p1 = nullptr;——先释放内存，再把指针置空防止悬空（野）指针再次使用。
+}  // day4_newex1 结束
+// 后面的 delete p1 执行时，p1 已经是 nullptr，"纸条"是空白，编译器按 C++ 标准安全地什么都不做。
+// 那块堆内存（存着 4 的那块）就这样永远失联了，到程序结束前一直占着内存不还——这就是内存泄漏.
+
+// 正确顺序永远是"先开箱销毁，再丢钥匙"：
+// delete p1;       // 先用钥匙销毁宝箱（释放内存）
+// p1 = nullptr;    // 再丢掉钥匙（防悬空指针再次误用)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

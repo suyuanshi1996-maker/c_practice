@@ -12,9 +12,16 @@ int main(){
     // day3_ex1();
     // day3_ex2();
     // day3_ex3(); 
-    day3_ex4();
-    day3_ex5();
-    day3_ex6(); 
+    // day3_ex4();
+    // day3_ex5();
+    // day3_ex6(); 
+    day4_ex7();
+    day4_ex8();
+    get_loginIn();
+    day4_ref_ex1();
+    get_loginInV4();
+    day4_newex1();
+
 
     return 0; // 成功
 }
