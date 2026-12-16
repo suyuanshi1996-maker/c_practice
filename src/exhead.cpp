@@ -288,25 +288,39 @@ void day3_ex4(){
 }
 
 void day3_ex5(){
-    // 不定长的二维数组
-    // [[[]]]
+    // ============ 不定长二维数组（vector 嵌套） ============
+    // 定长数组的行列必须在编译期写死；而 vector 支持运行时动态增删
+    // 结构像 [[],[]]，是一个"装着一维 vector 的 vector"：
+    //   外层 arr2d   -> 装"行"的容器
+    //   内层 vector  -> 每一行本身是又一个 vector
     std::vector<std::vector<double>> arr2d;
 
-    // 10行10列
+    // ============ 构造阶段：搭出一个 10 行 10 列的表 ============
+    // 外层循环 j 控制"行数"（要生成 10 行）
     for(int j=0;j<10;j++ ){
-        // 1行10列
+        // 每行先临时造一个空的"一维 vector"，准备作为第 j 行的内容
         std::vector<double> arr1d;
+        // 内层循环 i 控制"这行有多少列"（每行装 10 个数）
         for(int i=0;i<10;i++){
-            arr1d.push_back(i);
+            arr1d.push_back(i);  // push_back 在行尾逐个追加元素：0,1,2,...,9
         }
+        // 把拼好的这一行看作一个整体，追加到外层 arr2d 的末尾，形成"第 j 行"
         arr2d.push_back(arr1d);
     }
 
+    // ============ 使用阶段：遍历并修改/打印 ============
+    // 与定长数组不同：这里用 .size() 在运行时动态取大小
+    // arr2d.size()         = 外层元素个数 = 行数（=10）
     for(int row=0; row<arr2d.size(); row++){
+        // arr2d[row].size() = 第 row 行这个"内层 vector"的元素个数 = 列数（=10）
+        // 因为每一行是独立的对象，行与行的列数甚至可以不同（正是"不定长"的意义）
         for(int col=0; col<arr2d[row].size(); col++){
+            // arr2d[row][col]：先用 arr2d[row] 取出第 row 行，再取该行第 col 个元素
+            // 这里同样先取出、乘 10、写回
             arr2d[row][col] = arr2d[row][col] * 10;
             std::cout<<"arr["<<row<<"]["<<col<<"] = "<<arr2d[row][col]<<" ";
         }
+        // 每行打印完换行，输出效果与 day3_ex4 的定长数组一致
         std::cout<<"\n";
     }
 
@@ -618,35 +632,3 @@ void day4_newex1(){  // 定义 new/delete 示例函数
 // 正确顺序永远是"先开箱销毁，再丢钥匙"：
 // delete p1;       // 先用钥匙销毁宝箱（释放内存）
 // p1 = nullptr;    // 再丢掉钥匙（防悬空指针再次误用)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
