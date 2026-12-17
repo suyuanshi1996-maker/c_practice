@@ -130,8 +130,8 @@ int templateDemo();                   // 模板类演示函数声明：展示 Bo
             add_library(库名 SHARED ${SOURCE_FILES}) 动态库
             add_library(库名 STATIC ${SOURCE_FILES}) 静态库
 
-            如果此时使用编译为.so/.a文件，就不能再使用vscode中的debug/run
-            需要使用手动编译
+            如果此时使用编译为.so/.a文件，就不能再使用vscode中的debug/run （分离后可以三个同时跑main和动静态库导出）
+            需要使用手动编译 （注意：AI调整后可以直接运行，不需要在终端中编译）
             cd build
             cmake ..
             make 
@@ -151,7 +151,7 @@ int templateDemo();                   // 模板类演示函数声明：展示 Bo
 
             运行时：还需要找到.so文件在那里（只要.so)
 
-            // 在任何.cpp和.h中，导入引.so文件的.h
+            // 在任何.cpp和.h中，导入引.so文件的.h   （工程隔离不明牌）
             #include "helloadd/include/hello.h"
             // 可以调用.so文件中的类或者函数
 
@@ -181,3 +181,49 @@ int templateDemo();                   // 模板类演示函数声明：展示 Bo
         nlohmann 是c++中json库
     
 */
+
+
+
+// 下面是helloadd的CMakeLists.txt
+
+// # 指定 CMake 的最低版本要求，保证构建脚本语法兼容
+// cmake_minimum_required(VERSION 3.16)
+
+// # 定义工程名称（后续目标均隶属于该工程）
+// # 这里使用 helloadd，并明确只使用 C++ 语言
+// project(helloadd LANGUAGES CXX)
+
+// # 设置 C++ 标准为 C++11，并要求编译器严格按该标准编译
+// set(CMAKE_CXX_STANDARD 11)
+// # 如果编译器不支持 C++11 标准，构建直接报错而不是降级
+// set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+// # 头文件目录（hello.h 所在目录）
+// set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
+
+// # 库的源文件：只包含 hello.cpp
+// # 注意：这里显式列出而不用 src/*.cpp 通配，否则会把 src/main.cpp 也编进库，
+// # 导致库中出现 main 符号，和可执行文件 main 冲突
+// set(LIB_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/hello.cpp")
+
+// # 可执行文件的源文件：只包含 main.cpp，hello_add 的实现由链接的库提供
+// set(APP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")
+
+// # ---------------- 目标一：静态库 libhelloadd.a ----------------
+// add_library(helloadd_static STATIC ${LIB_SOURCES})
+// # 目标名必须全局唯一（所以不能和动态库都叫 helloadd），
+// # 但输出文件名可以都叫 helloadd，由后缀 .a / .so 区分
+// set_target_properties(helloadd_static PROPERTIES OUTPUT_NAME helloadd)
+// # PUBLIC：既对库自身编译可见，也会传递给链接该库的目标（如 main）
+// target_include_directories(helloadd_static PUBLIC "${INCLUDE_DIR}")
+
+// # ---------------- 目标二：动态库 libhelloadd.so ----------------
+// add_library(helloadd_shared SHARED ${LIB_SOURCES})
+// set_target_properties(helloadd_shared PROPERTIES OUTPUT_NAME helloadd)
+// target_include_directories(helloadd_shared PUBLIC "${INCLUDE_DIR}")
+
+// # ---------------- 目标三：可执行文件 main ----------------
+// add_executable(main ${APP_SOURCES})
+// # 默认链接静态库：运行时不需要找 .so，右下角运行按钮可直接跑起 main；
+// # 想验证动态库时把这里改成 helloadd_shared 即可
+// target_link_libraries(main PRIVATE helloadd_static)

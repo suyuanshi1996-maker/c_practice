@@ -114,7 +114,7 @@ int main(){
     // // c1.content(); // ❌ 同上
     // std::cout<<"\n";
 
-
+    pageExample1(); std::cout<<"\n";  // 模板类 Box 的使用
     pageExample2();     // 多态示例：基类引用分发到 Java 页面的重写实现
     pageExample3();     // 多态示例 + 模板函数 myMax 的使用
 
